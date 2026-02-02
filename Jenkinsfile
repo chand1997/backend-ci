@@ -8,7 +8,7 @@ pipeline{
         yo = "bhai"
     }
      parameters{
-        booleanParam(name: 'build', defaultValue: false, description: 'Toggle this value')
+        booleanParam(name: 'deploy', defaultValue: false, description: 'Toggle this value')
     }
     stages{
         stage("Read Version"){
@@ -40,7 +40,7 @@ pipeline{
         }
         stage("trigger-cd"){
             when{
-                expression { params.build }
+                expression { params.deploy }
             }
             steps{
                  build job: 'backend-cd', parameters: [string(name: 'version', value: "${appVersion}")], wait: false
